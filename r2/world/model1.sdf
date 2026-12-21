@@ -1,0 +1,2918 @@
+<sdf version='1.9'>
+  <world name='default'>
+
+    <physics name='4ms' type='ignored'>
+      <max_step_size>0.0040000000000000001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
+    <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
+    <scene>
+      <ambient>1 1 1 1</ambient>
+      <background>0.800000012 0.800000012 0.800000012 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <gui fullscreen='false'>
+      <plugin name='3D View' filename='MinimalScene'>
+        <gz-gui>
+          <title>3D View</title>
+          <property type='bool' key='showTitleBar'>false</property>
+          <property type='string' key='state'>docked</property>
+        </gz-gui>
+        <engine>ogre2</engine>
+        <scene>scene</scene>
+        <ambient_light>0.4 0.4 0.4</ambient_light>
+        <background_color>0.8 0.8 0.8</background_color>
+        <camera_pose>-6 0 6 0 0.5 0</camera_pose>
+      </plugin>
+      <plugin name='Entity context menu' filename='EntityContextMenuPlugin'>
+        <gz-gui>
+          <property key='state' type='string'>floating</property>
+          <property key='width' type='double'>5</property>
+          <property key='height' type='double'>5</property>
+          <property key='showTitleBar' type='bool'>false</property>
+        </gz-gui>
+      </plugin>
+      <plugin name='Scene Manager' filename='GzSceneManager'>
+        <gz-gui>
+          <property key='resizable' type='bool'>false</property>
+          <property key='width' type='double'>5</property>
+          <property key='height' type='double'>5</property>
+          <property key='state' type='string'>floating</property>
+          <property key='showTitleBar' type='bool'>false</property>
+        </gz-gui>
+      </plugin>
+      <plugin name='Interactive view control' filename='InteractiveViewControl'>
+        <gz-gui>
+          <property key='resizable' type='bool'>false</property>
+          <property key='width' type='double'>5</property>
+          <property key='height' type='double'>5</property>
+          <property key='state' type='string'>floating</property>
+          <property key='showTitleBar' type='bool'>false</property>
+        </gz-gui>
+      </plugin>
+      <plugin name='Camera Tracking' filename='CameraTracking'>
+        <gz-gui>
+          <property key='resizable' type='bool'>false</property>
+          <property key='width' type='double'>5</property>
+          <property key='height' type='double'>5</property>
+          <property key='state' type='string'>floating</property>
+          <property key='showTitleBar' type='bool'>false</property>
+        </gz-gui>
+      </plugin>
+      <plugin name='World control' filename='WorldControl'>
+        <gz-gui>
+          <title>World control</title>
+          <property type='bool' key='showTitleBar'>0</property>
+          <property type='bool' key='resizable'>0</property>
+          <property type='double' key='height'>72</property>
+          <property type='double' key='z'>1</property>
+          <property type='string' key='state'>floating</property>
+          <anchors target='3D View'>
+            <line own='left' target='left'/>
+            <line own='bottom' target='bottom'/>
+          </anchors>
+        </gz-gui>
+        <play_pause>1</play_pause>
+        <step>1</step>
+        <start_paused>1</start_paused>
+      </plugin>
+      <plugin name='World stats' filename='WorldStats'>
+        <gz-gui>
+          <title>World stats</title>
+          <property type='bool' key='showTitleBar'>0</property>
+          <property type='bool' key='resizable'>0</property>
+          <property type='double' key='height'>110</property>
+          <property type='double' key='width'>290</property>
+          <property type='double' key='z'>1</property>
+          <property type='string' key='state'>floating</property>
+          <anchors target='3D View'>
+            <line own='right' target='right'/>
+            <line own='bottom' target='bottom'/>
+          </anchors>
+        </gz-gui>
+        <sim_time>1</sim_time>
+        <real_time>1</real_time>
+        <real_time_factor>1</real_time_factor>
+        <iterations>1</iterations>
+      </plugin>
+      <plugin name='Transform control' filename='TransformControl'>
+        <gz-gui>
+          <title>Transform control</title>
+          <anchors target='3D View'>
+            <line own='left' target='left'/>
+            <line own='top' target='top'/>
+          </anchors>
+          <property key='resizable' type='bool'>0</property>
+          <property key='width' type='double'>230</property>
+          <property key='height' type='double'>50</property>
+          <property key='state' type='string'>floating</property>
+          <property key='showTitleBar' type='bool'>0</property>
+          <property key='cardBackground' type='string'>#666666</property>
+        </gz-gui>
+      </plugin>
+      <plugin name='Shapes' filename='Shapes'>
+        <gz-gui>
+          <anchors target='Transform control'>
+            <line own='left' target='right'/>
+            <line own='top' target='top'/>
+          </anchors>
+          <property key='resizable' type='bool'>0</property>
+          <property key='width' type='double'>200</property>
+          <property key='height' type='double'>50</property>
+          <property key='state' type='string'>floating</property>
+          <property key='showTitleBar' type='bool'>0</property>
+          <property key='cardBackground' type='string'>#666666</property>
+        </gz-gui>
+      </plugin>
+      <plugin name='Key publisher' filename='KeyPublisher'>
+        <gz-gui>
+          <anchors target='3D View'>
+            <line own='right' target='right'/>
+            <line own='top' target='top'/>
+          </anchors>
+          <property key='resizable' type='bool'>false</property>
+          <property key='width' type='double'>5</property>
+          <property key='height' type='double'>5</property>
+          <property key='state' type='string'>floating</property>
+          <property key='showTitleBar' type='bool'>false</property>
+        </gz-gui>
+      </plugin>
+    </gui>
+    <gravity>0 0 -9.8000000000000007</gravity>
+    <magnetic_field>6.0000000000000002e-06 2.3e-05 -4.1999999999999998e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <model name='ground_plane'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.800000012 0.800000012 0.800000012 1</ambient>
+            <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+            <specular>0.800000012 0.800000012 0.800000012 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='my_model'>
+      <static>true</static>
+      <link name='link'>
+        <visual name='low_size_block.001'>
+          <pose>0 0 0 1.5700000000000001 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/hareesh/robocon/install/r2/share/r2/world/my_model/meshes/model.glb</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='collision'>
+          <pose>0 0 0 1.5700000000000001 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/hareesh/robocon/install/r2/share/r2/world/my_model/meshes/model.glb</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='simple_tracked'>
+      <pose>0.4152997050640822 1.391511939528842 0.13735580788476218 0.017403108398867058 3.6418826039710065e-05 0.048146675402911558</pose>
+      <link name='base_link'>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>-0.122 0 0.11799999999999999 1.5708 0 0</pose>
+          <mass>13.140000000000001</mass>
+          <inertia>
+            <ixx>0.10019</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.34504299999999999</iyy>
+            <iyz>0</iyz>
+            <izz>0.30204399999999998</izz>
+          </inertia>
+        </inertial>
+        <collision name='base_link_collision'>
+          <pose>-0.122 0 0.11799999999999999 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.50017 0.24093000000000001 0.13900000000000001</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='base_link_visual'>
+          <pose>-0.122 0 0.11799999999999999 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.50017 0.24093000000000001 0.13900000000000001</size>
+            </box>
+          </geometry>
+        </visual>
+        <self_collide>false</self_collide>
+        <gravity>true</gravity>
+        <kinematic>false</kinematic>
+        <enable_wind>false</enable_wind>
+      </link>
+
+      <link name="rgbd_camera_link">
+        <pose>0.3 0 0.4 0 0 0</pose> <!-- forward, centered, above -->
+
+        <sensor name="rgbd_camera" type="rgbd_camera">
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.01</near>
+              <far>100</far>
+            </clip>
+          </camera>
+          <always_on>1</always_on>
+          <update_rate>30</update_rate>
+          <visualize>true</visualize>
+          <topic>rgbd_camera</topic>
+        </sensor>
+      </link>
+      <joint name="rgbd_camera_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>rgbd_camera_link</child>
+      </joint>
+
+      <link name='left_track'>
+        <pose>-5.5511151231257827e-17 0.19849999999999968 -2.7755575615628914e-17 0 5.4210108624275222e-20 0</pose>
+        <inertial>
+          <pose>0 0 0.0141 0 0 0</pose>
+          <mass>6.0599999999999996</mass>
+          <inertia>
+            <ixx>0.0027309999999999999</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.032554</iyy>
+            <iyz>1.5e-05</iyz>
+            <izz>0.031391000000000002</izz>
+          </inertia>
+        </inertial>
+        <collision name='left_track_collision'>
+          <pose>0 0 0.018550000000000001 1.5708 -5.5511151231257827e-17 1.5708</pose>
+          <geometry>
+            <box>
+              <size>0.097280000000000005 0.18093999999999999 0.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <collision name='left_track_collision_1'>
+          <pose>0.25 0 0.018550000000000001 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.097280000000000005</length>
+              <radius>0.090469999999999995</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <collision name='left_track_collision_2'>
+          <pose>-0.25 0 0.018550000000000001 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.097280000000000005</length>
+              <radius>0.090469999999999995</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='left_track_visual'>
+          <pose>0 0 0.018550000000000001 1.5708 -5.5511151231257827e-17 1.5708</pose>
+          <geometry>
+            <box>
+              <size>0.097280000000000005 0.18093999999999999 0.5</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='left_track_visual_1'>
+          <pose>0.25 0 0.018550000000000001 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.097280000000000005</length>
+              <radius>0.090469999999999995</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='left_track_visual_2'>
+          <pose>-0.25 0 0.018550000000000001 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.097280000000000005</length>
+              <radius>0.090469999999999995</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <gravity>true</gravity>
+        <kinematic>false</kinematic>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='left_track_j' type='fixed'>
+        <child>left_track</child>
+        <parent>base_link</parent>
+        <pose>0 0 0 0 0 0</pose>
+      </joint>
+      <link name='right_track'>
+        <pose>-5.5511151231257827e-17 -0.19850000000000012 -1.3877787807814457e-17 0 5.4210108624275222e-20 0</pose>
+        <inertial>
+          <pose>0 0 0.0141 0 0 0</pose>
+          <mass>6.0599999999999996</mass>
+          <inertia>
+            <ixx>0.0027309999999999999</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.032554</iyy>
+            <iyz>1.5e-05</iyz>
+            <izz>0.031391000000000002</izz>
+          </inertia>
+        </inertial>
+        <collision name='right_track_collision'>
+          <pose>0 0 0.018550000000000001 1.5708 -5.5511151231257827e-17 1.5708</pose>
+          <geometry>
+            <box>
+              <size>0.097280000000000005 0.18093999999999999 0.5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <collision name='right_track_collision_1'>
+          <pose>0.25 0 0.018550000000000001 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.097280000000000005</length>
+              <radius>0.090469999999999995</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <collision name='right_track_collision_2'>
+          <pose>-0.25 0 0.018550000000000001 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.097280000000000005</length>
+              <radius>0.090469999999999995</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='right_track_visual'>
+          <pose>0 0 0.018550000000000001 1.5708 -5.5511151231257827e-17 1.5708</pose>
+          <geometry>
+            <box>
+              <size>0.097280000000000005 0.18093999999999999 0.5</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='right_track_visual_1'>
+          <pose>0.25 0 0.018550000000000001 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.097280000000000005</length>
+              <radius>0.090469999999999995</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='right_track_visual_2'>
+          <pose>-0.25 0 0.018550000000000001 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.097280000000000005</length>
+              <radius>0.090469999999999995</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <gravity>true</gravity>
+        <kinematic>false</kinematic>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='right_track_j' type='fixed'>
+        <child>right_track</child>
+        <parent>base_link</parent>
+        <pose>0 0 0 0 0 0</pose>
+      </joint>
+      <link name='front_left_flipper'>
+        <pose>0.25 0.2719999999999998 0.01949999999999992 -1.9152558369962029e-18 -0.49999999999946343 4.8904510504786679e-19</pose>
+        <inertial>
+          <pose>0.080000000000000002 0 0 0 0 0</pose>
+          <mass>0.75</mass>
+          <inertia>
+            <ixx>0.0017491</ixx>
+            <ixy>2.8512e-07</ixy>
+            <ixz>0.0018277</ixz>
+            <iyy>0.012277</iyy>
+            <iyz>-3.6287999999999998e-07</iyz>
+            <izz>0.010940999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name='front_left_flipper_collision_large_wheel_collision'>
+          <pose>0 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.088999999999999996</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='front_left_flipper_collision_small_wheel_collision_1'>
+          <pose>0.33000000000000002 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.029000000000000001</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='front_left_flipper_collision_top_bar_collision_2'>
+          <pose>0.16500000000000001 0 0.032500000000000001 0 0.18416199999999999 0</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='front_left_flipper_collision_bottom_bar_collision_3'>
+          <pose>0.16500000000000001 0 -0.032500000000000001 0 -0.18416199999999999 0</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='front_left_flipper_collision_middle_bar_collision_4'>
+          <pose>0.16600000000000001 0 0.0040000000000000001 0 -0.02 0</pose>
+          <geometry>
+            <box>
+              <size>0.20000000000000001 0.04981 0.070000000000000007</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <visual name='front_left_flipper_visual_large_wheel_visual'>
+          <pose>0 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.088999999999999996</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='front_left_flipper_visual_small_wheel_visual_1'>
+          <pose>0.33000000000000002 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.029000000000000001</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='front_left_flipper_visual_top_bar_visual_2'>
+          <pose>0.16500000000000001 0 0.032500000000000001 0 0.18416199999999999 0</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='front_left_flipper_visual_bottom_bar_visual_3'>
+          <pose>0.16500000000000001 0 -0.032500000000000001 0 -0.18416199999999999 0</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='front_left_flipper_visual_middle_bar_visual_4'>
+          <pose>0.16600000000000001 0 0.0040000000000000001 0 -0.02 0</pose>
+          <geometry>
+            <box>
+              <size>0.20000000000000001 0.04981 0.070000000000000007</size>
+            </box>
+          </geometry>
+        </visual>
+        <gravity>true</gravity>
+        <velocity_decay/>
+        <self_collide>true</self_collide>
+        <kinematic>false</kinematic>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='front_left_flipper_j' type='revolute'>
+        <child>front_left_flipper</child>
+        <parent>left_track</parent>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>0</lower>
+            <upper>0</upper>
+            <effort>inf</effort>
+            <velocity>inf</velocity>
+            <stiffness>100000000</stiffness>
+            <dissipation>1</dissipation>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+            <damping>0</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+        <physics>
+          <ode>
+            <implicit_spring_damper>true</implicit_spring_damper>
+            <cfm_damping>true</cfm_damping>
+            <limit>
+              <cfm>0</cfm>
+              <erp>0.20000000000000001</erp>
+            </limit>
+          </ode>
+        </physics>
+        <pose>-2.7755575615628914e-17 5.5511151231257827e-17 -2.7755575615628914e-17 0 0 0</pose>
+      </joint>
+      <link name='rear_left_flipper'>
+        <pose>-0.24999976289355919 0.27200007865935416 0.019499928069643277 3.1415909787696412 -0.50000089659068114 3.1415894111624674</pose>
+        <inertial>
+          <pose>0.080000000000000002 0 0 0 0 0</pose>
+          <mass>0.75</mass>
+          <inertia>
+            <ixx>0.0017491</ixx>
+            <ixy>2.8512e-07</ixy>
+            <ixz>0.0018277</ixz>
+            <iyy>0.012277</iyy>
+            <iyz>-3.6287999999999998e-07</iyz>
+            <izz>0.010940999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name='rear_left_flipper_collision_large_wheel_collision'>
+          <pose>0 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.088999999999999996</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='rear_left_flipper_collision_small_wheel_collision_1'>
+          <pose>0.33000000000000002 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.029000000000000001</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='rear_left_flipper_collision_top_bar_collision_2'>
+          <pose>0.16500000000000001 0 0.032500000000000001 0 0.18416199999999999 0</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='rear_left_flipper_collision_bottom_bar_collision_3'>
+          <pose>0.16500000000000001 0 -0.032500000000000001 0 -0.18416199999999999 0</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='rear_left_flipper_collision_middle_bar_collision_4'>
+          <pose>0.16600000000000001 0 0.0040000000000000001 0 -0.02 0</pose>
+          <geometry>
+            <box>
+              <size>0.20000000000000001 0.04981 0.070000000000000007</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <visual name='rear_left_flipper_visual_large_wheel_visual'>
+          <pose>0 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.088999999999999996</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='rear_left_flipper_visual_small_wheel_visual_1'>
+          <pose>0.33000000000000002 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.029000000000000001</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='rear_left_flipper_visual_top_bar_visual_2'>
+          <pose>0.16500000000000001 0 0.032500000000000001 0 0.18416199999999999 0</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='rear_left_flipper_visual_bottom_bar_visual_3'>
+          <pose>0.16500000000000001 0 -0.032500000000000001 0 -0.18416199999999999 0</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='rear_left_flipper_visual_middle_bar_visual_4'>
+          <pose>0.16600000000000001 0 0.0040000000000000001 0 -0.02 0</pose>
+          <geometry>
+            <box>
+              <size>0.20000000000000001 0.04981 0.070000000000000007</size>
+            </box>
+          </geometry>
+        </visual>
+        <gravity>true</gravity>
+        <velocity_decay/>
+        <self_collide>true</self_collide>
+        <kinematic>false</kinematic>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='rear_left_flipper_j' type='revolute'>
+        <child>rear_left_flipper</child>
+        <parent>left_track</parent>
+        <axis>
+          <xyz>2.3287441290566336e-06 0.99999999998958267 3.9257885092516563e-06</xyz>
+          <limit>
+            <lower>0</lower>
+            <upper>0</upper>
+            <effort>inf</effort>
+            <velocity>inf</velocity>
+            <stiffness>100000000</stiffness>
+            <dissipation>1</dissipation>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+            <damping>0</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+        <physics>
+          <ode>
+            <implicit_spring_damper>true</implicit_spring_damper>
+            <cfm_damping>true</cfm_damping>
+            <limit>
+              <cfm>0</cfm>
+              <erp>0.20000000000000001</erp>
+            </limit>
+          </ode>
+        </physics>
+        <pose>1.6653345369377348e-16 5.5511151231257827e-17 5.5511151231257827e-17 -1.30926035754879e-39 6.1828072298383337e-18 -4.2351647362715017e-22</pose>
+      </joint>
+      <link name='front_right_flipper'>
+        <pose>0.25000020518868038 -0.2719999852610715 0.019499933884037521 3.1415911968902375 0.49999894081267937 3.1415904037174305</pose>
+        <inertial>
+          <pose>-0.080000000000000002 0 0 0 0 0</pose>
+          <mass>0.75</mass>
+          <inertia>
+            <ixx>0.0017491</ixx>
+            <ixy>2.8512e-07</ixy>
+            <ixz>0.0018277</ixz>
+            <iyy>0.012277</iyy>
+            <iyz>-3.6287999999999998e-07</iyz>
+            <izz>0.010940999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name='front_right_flipper_collision_large_wheel_collision'>
+          <pose>0 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.088999999999999996</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='front_right_flipper_collision_small_wheel_collision_1'>
+          <pose>-0.33000000000000002 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.029000000000000001</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='front_right_flipper_collision_top_bar_collision_2'>
+          <pose>-0.16500000000000001 0 0.032500000000000001 0 0.18416199999999999 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='front_right_flipper_collision_bottom_bar_collision_3'>
+          <pose>-0.16500000000000001 0 -0.032500000000000001 0 -0.18416199999999999 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='front_right_flipper_collision_middle_bar_collision_4'>
+          <pose>-0.16600000000000001 0 0.0040000000000000001 -3.3093843050108442e-24 -0.020000000000000007 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.20000000000000001 0.04981 0.070000000000000007</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <visual name='front_right_flipper_visual_large_wheel_visual'>
+          <pose>0 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.088999999999999996</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='front_right_flipper_visual_small_wheel_visual_1'>
+          <pose>-0.33000000000000002 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.029000000000000001</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='front_right_flipper_visual_top_bar_visual_2'>
+          <pose>-0.16500000000000001 0 0.032500000000000001 0 0.18416199999999999 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='front_right_flipper_visual_bottom_bar_visual_3'>
+          <pose>-0.16500000000000001 0 -0.032500000000000001 0 -0.18416199999999999 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='front_right_flipper_visual_middle_bar_visual_4'>
+          <pose>-0.16600000000000001 0 0.0040000000000000001 -3.3093843050108442e-24 -0.020000000000000007 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.20000000000000001 0.04981 0.070000000000000007</size>
+            </box>
+          </geometry>
+        </visual>
+        <gravity>true</gravity>
+        <velocity_decay/>
+        <self_collide>true</self_collide>
+        <kinematic>false</kinematic>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='front_right_flipper_j' type='revolute'>
+        <child>front_right_flipper</child>
+        <parent>right_track</parent>
+        <axis>
+          <xyz>2.3287441290566328e-06 0.99999999999633438 1.381391077435118e-06</xyz>
+          <limit>
+            <lower>0</lower>
+            <upper>0</upper>
+            <effort>inf</effort>
+            <velocity>inf</velocity>
+            <stiffness>100000000</stiffness>
+            <dissipation>1</dissipation>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+            <damping>0</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+        <physics>
+          <ode>
+            <implicit_spring_damper>true</implicit_spring_damper>
+            <cfm_damping>true</cfm_damping>
+            <limit>
+              <cfm>0</cfm>
+              <erp>0.20000000000000001</erp>
+            </limit>
+          </ode>
+        </physics>
+        <pose>-5.5511151231257827e-17 -5.5511151231257827e-17 0 4.2351647362715017e-22 -1.0951659192497136e-17 -1.0587911840678754e-22</pose>
+      </joint>
+      <link name='rear_right_flipper'>
+        <pose>-0.24999972574066814 -0.27199985597733711 0.019500558707996343 -1.6089949881753513e-06 0.50000129373077662 -1.0591508984082529e-06</pose>
+        <inertial>
+          <pose>-0.080000000000000002 0 0 0 0 0</pose>
+          <mass>0.75</mass>
+          <inertia>
+            <ixx>0.0017491</ixx>
+            <ixy>2.8512e-07</ixy>
+            <ixz>0.0018277</ixz>
+            <iyy>0.012277</iyy>
+            <iyz>-3.6287999999999998e-07</iyz>
+            <izz>0.010940999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name='rear_right_flipper_collision_large_wheel_collision'>
+          <pose>0 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.088999999999999996</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='rear_right_flipper_collision_small_wheel_collision_1'>
+          <pose>-0.33000000000000002 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.029000000000000001</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='rear_right_flipper_collision_top_bar_collision_2'>
+          <pose>-0.16500000000000001 0 0.032500000000000001 0 0.18416199999999999 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='rear_right_flipper_collision_bottom_bar_collision_3'>
+          <pose>-0.16500000000000001 0 -0.032500000000000001 0 -0.18416199999999999 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <collision name='rear_right_flipper_collision_middle_bar_collision_4'>
+          <pose>-0.16600000000000001 0 0.0040000000000000001 -3.3093843050108442e-24 -0.020000000000000007 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.20000000000000001 0.04981 0.070000000000000007</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.69999999999999996</mu>
+                <mu2>150</mu2>
+                <fdir1>0 1 0</fdir1>
+              </ode>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>20</max_contacts>
+        </collision>
+        <visual name='rear_right_flipper_visual_large_wheel_visual'>
+          <pose>0 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.088999999999999996</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='rear_right_flipper_visual_small_wheel_visual_1'>
+          <pose>-0.33000000000000002 0 0 1.5708 0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.04981</length>
+              <radius>0.029000000000000001</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='rear_right_flipper_visual_top_bar_visual_2'>
+          <pose>-0.16500000000000001 0 0.032500000000000001 0 0.18416199999999999 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='rear_right_flipper_visual_bottom_bar_visual_3'>
+          <pose>-0.16500000000000001 0 -0.032500000000000001 0 -0.18416199999999999 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.33000000000000002 0.04981 0.055</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='rear_right_flipper_visual_middle_bar_visual_4'>
+          <pose>-0.16600000000000001 0 0.0040000000000000001 -3.3093843050108442e-24 -0.020000000000000007 -3.1415899999999999</pose>
+          <geometry>
+            <box>
+              <size>0.20000000000000001 0.04981 0.070000000000000007</size>
+            </box>
+          </geometry>
+        </visual>
+        <gravity>true</gravity>
+        <velocity_decay/>
+        <self_collide>true</self_collide>
+        <kinematic>false</kinematic>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='rear_right_flipper_j' type='revolute'>
+        <child>rear_right_flipper</child>
+        <parent>right_track</parent>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>0</lower>
+            <upper>0</upper>
+            <effort>inf</effort>
+            <velocity>inf</velocity>
+            <stiffness>100000000</stiffness>
+            <dissipation>1</dissipation>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+            <damping>0</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+        <physics>
+          <ode>
+            <implicit_spring_damper>true</implicit_spring_damper>
+            <cfm_damping>true</cfm_damping>
+            <limit>
+              <cfm>0</cfm>
+              <erp>0.20000000000000001</erp>
+            </limit>
+          </ode>
+        </physics>
+        <pose>2.7755575615628914e-17 -5.5511151231257827e-17 -2.7755575615628914e-17 0 0 0</pose>
+      </joint>
+
+      <plugin name="gz::sim::systems::JointStatePublisher" filename="gz-sim-joint-state-publisher-system"/>
+      <plugin name='gz::sim::systems::Sensors' filename='gz-sim-sensors-system'>
+        <render_engine>ogre2</render_engine>
+      </plugin>
+          <plugin name='gz::sim::systems::TrackedVehicle' filename='gz-sim-tracked-vehicle-system'>
+          <left_track><link>left_track</link></left_track>
+          <left_track><link>front_left_flipper</link></left_track>
+          <left_track><link>rear_left_flipper</link></left_track>
+          <right_track><link>right_track</link></right_track>
+          <right_track><link>front_right_flipper</link></right_track>
+          <right_track><link>rear_right_flipper</link></right_track>
+
+          <odom_topic>/model/simple_tracked/odometry</odom_topic>
+          <tf_topic>/model/simple_tracked/tf</tf_topic>
+          <odom_frame>odom</odom_frame>
+          <child_frame_id>base_link</child_frame_id>
+          <publish_odom_tf>true</publish_odom_tf>
+
+          <tracks_separation>0.4</tracks_separation>
+          <tracks_height>0.18094</tracks_height>
+          <steering_efficiency>0.5</steering_efficiency>
+      </plugin>
+      <plugin name='gz::sim::systems::TrackController' filename='gz-sim-track-controller-system'>
+        <link>left_track</link>
+        <min_velocity>-1.0</min_velocity>
+        <max_velocity>1.0</max_velocity>
+      </plugin>
+      <plugin name='gz::sim::systems::TrackController' filename='gz-sim-track-controller-system'>
+        <link>right_track</link>
+        <min_velocity>-1.0</min_velocity>
+        <max_velocity>1.0</max_velocity>
+      </plugin>
+      <plugin name='gz::sim::systems::TrackController' filename='gz-sim-track-controller-system'>
+        <link>front_left_flipper</link>
+        <min_velocity>-1.0</min_velocity>
+        <max_velocity>1.0</max_velocity>
+      </plugin>
+      <plugin name='gz::sim::systems::TrackController' filename='gz-sim-track-controller-system'>
+        <link>rear_left_flipper</link>
+        <min_velocity>-1.0</min_velocity>
+        <max_velocity>1.0</max_velocity>
+      </plugin>
+      <plugin name='gz::sim::systems::TrackController' filename='gz-sim-track-controller-system'>
+        <link>front_right_flipper</link>
+        <min_velocity>-1.0</min_velocity>
+        <max_velocity>1.0</max_velocity>
+      </plugin>
+      <plugin name='gz::sim::systems::TrackController' filename='gz-sim-track-controller-system'>
+        <link>rear_right_flipper</link>
+        <min_velocity>-1.0</min_velocity>
+        <max_velocity>1.0</max_velocity>
+      </plugin>
+      <plugin name='gz::sim::systems::TriggeredPublisher' filename='gz-sim-triggered-publisher-system'>
+        <input type='gz.msgs.Int32' topic='/keyboard/keypress'>
+          <match field='data'>87</match>
+        </input>
+        <output type='gz.msgs.Twist' topic='/model/simple_tracked/cmd_vel'>linear: {x: 1.0}, angular: {z: 0.0}</output>
+      </plugin>
+      <plugin name='gz::sim::systems::TriggeredPublisher' filename='gz-sim-triggered-publisher-system'>
+        <input type='gz.msgs.Int32' topic='/keyboard/keypress'>
+          <match field='data'>88</match>
+        </input>
+        <output type='gz.msgs.Twist' topic='/model/simple_tracked/cmd_vel'>linear: {x: -1.0}, angular: {z: 0.0}</output>
+      </plugin>
+      <plugin name='gz::sim::systems::TriggeredPublisher' filename='gz-sim-triggered-publisher-system'>
+        <input type='gz.msgs.Int32' topic='/keyboard/keypress'>
+          <match field='data'>83</match>
+        </input>
+        <output type='gz.msgs.Twist' topic='/model/simple_tracked/cmd_vel'>linear: {x: 0.0}, angular: {z: 0.0}</output>
+      </plugin>
+      <plugin name='gz::sim::systems::TriggeredPublisher' filename='gz-sim-triggered-publisher-system'>
+        <input type='gz.msgs.Int32' topic='/keyboard/keypress'>
+          <match field='data'>65</match>
+        </input>
+        <output type='gz.msgs.Twist' topic='/model/simple_tracked/cmd_vel'>linear: {x: 0.0}, angular: {z: 1.0}</output>
+      </plugin>
+      <plugin name='gz::sim::systems::TriggeredPublisher' filename='gz-sim-triggered-publisher-system'>
+        <input type='gz.msgs.Int32' topic='/keyboard/keypress'>
+          <match field='data'>68</match>
+        </input>
+        <output type='gz.msgs.Twist' topic='/model/simple_tracked/cmd_vel'>linear: {x: 0.0}, angular: {z: -1.0}</output>
+      </plugin>
+      <plugin name='gz::sim::systems::TriggeredPublisher' filename='gz-sim-triggered-publisher-system'>
+        <input type='gz.msgs.Int32' topic='/keyboard/keypress'>
+          <match field='data'>81</match>
+        </input>
+        <output type='gz.msgs.Twist' topic='/model/simple_tracked/cmd_vel'>linear: {x: 1.0}, angular: {z: 1.0}</output>
+      </plugin>
+      <plugin name='gz::sim::systems::TriggeredPublisher' filename='gz-sim-triggered-publisher-system'>
+        <input type='gz.msgs.Int32' topic='/keyboard/keypress'>
+          <match field='data'>69</match>
+        </input>
+        <output type='gz.msgs.Twist' topic='/model/simple_tracked/cmd_vel'>linear: {x: 1.0}, angular: {z: -1.0}</output>
+      </plugin>
+      <plugin name='gz::sim::systems::TriggeredPublisher' filename='gz-sim-triggered-publisher-system'>
+        <input type='gz.msgs.Int32' topic='/keyboard/keypress'>
+          <match field='data'>90</match>
+        </input>
+        <output type='gz.msgs.Twist' topic='/model/simple_tracked/cmd_vel'>linear: {x: -1.0}, angular: {z: 1.0}</output>
+      </plugin>
+      <plugin name='gz::sim::systems::TriggeredPublisher' filename='gz-sim-triggered-publisher-system'>
+        <input type='gz.msgs.Int32' topic='/keyboard/keypress'>
+          <match field='data'>67</match>
+        </input>
+        <output type='gz.msgs.Twist' topic='/model/simple_tracked/cmd_vel'>linear: {x: -1.0}, angular: {z: -1.0}</output>
+      </plugin>
+      <static>false</static>
+      <self_collide>false</self_collide>
+      <plugin
+        filename="gz-sim-tracked-vehicle-system"
+        name="gz::sim::systems::TrackedVehicle">
+        <left_track><link>left_track</link></left_track>
+        <right_track><link>right_track</link></right_track>
+        <pickup_radius>0.1</pickup_radius>
+        <odom_publish_frequency>30</odom_publish_frequency>
+        <topic>/model/simple_tracked/cmd_vel</topic>
+        <odom_topic>/model/simple_tracked/odometry</odom_topic>
+        <tf_topic>/model/simple_tracked/tf</tf_topic>
+        <odom_frame>odom</odom_frame>
+        <robot_base_frame>base_link</robot_base_frame>
+      </plugin>
+
+      <plugin
+        filename="gz-sim-joint-state-publisher-system"
+        name="gz::sim::systems::JointStatePublisher">
+        <topic>/world/default/model/simple_tracked/joint_state</topic>
+      </plugin>
+
+      <plugin
+        filename="gz-sim-joint-state-publisher-system"
+        name="gz::sim::systems::JointStatePublisher">
+        <topic>/world/default/model/simple_tracked/joint_state</topic>
+      </plugin>
+
+      <!-- ========== COMPLETE UR3 4-DOF ARM + VACUUM GRIPPER + HOLDER ========== -->
+      
+      <!-- ARM BASE MOUNT -->
+      <link name='arm_base'>
+        <pose relative_to='base_link'>0.02 0 0.1875 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.05 0 0 0</pose>
+          <mass>1.2</mass>
+          <inertia>
+            <ixx>0.006</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.006</iyy>
+            <iyz>0</iyz>
+            <izz>0.004</izz>
+          </inertia>
+        </inertial>
+        <collision name='arm_base_collision'>
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.07</radius>
+              <length>0.10</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='arm_base_visual'>
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.07</radius>
+              <length>0.10</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='arm_base_joint' type='fixed'>
+        <parent>base_link</parent>
+        <child>arm_base</child>
+      </joint>
+
+      <!-- SHOULDER PAN LINK (Joint 1) -->
+      <link name='shoulder_link'>
+        <pose relative_to='arm_base'>0 0 0.1 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.075 0 0 0</pose>
+          <mass>1.8</mass>
+          <inertia>
+            <ixx>0.008</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.008</iyy>
+            <iyz>0</iyz>
+            <izz>0.003</izz>
+          </inertia>
+        </inertial>
+        <collision name='shoulder_link_collision'>
+          <pose>0 0 0.075 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.055</radius>
+              <length>0.15</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='shoulder_link_visual'>
+          <pose>0 0 0.075 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.055</radius>
+              <length>0.15</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.0 0.1 0.2 1</ambient>
+            <diffuse>0.0 0.1 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='shoulder_pan_joint' type='revolute'>
+        <parent>arm_base</parent>
+        <child>shoulder_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-3.14159</lower>
+            <upper>3.14159</upper>
+            <effort>50</effort>
+            <velocity>2.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>3.0</damping>
+            <friction>0.5</friction>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- UPPER ARM LINK (Joint 2) -->
+      <link name='upper_arm_link'>
+        <pose relative_to='shoulder_link'>0 0 0.15 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.15 0 0 0</pose>
+          <mass>2.0</mass>
+          <inertia>
+            <ixx>0.02</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.02</iyy>
+            <iyz>0</iyz>
+            <izz>0.003</izz>
+          </inertia>
+        </inertial>
+        <collision name='upper_arm_link_collision'>
+          <pose>0 0 0.15 0 1.5708 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.045</radius>
+              <length>0.30</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='upper_arm_link_visual'>
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.045</radius>
+              <length>0.30</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='shoulder_lift_joint' type='revolute'>
+        <parent>shoulder_link</parent>
+        <child>upper_arm_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.57</lower>
+            <upper>1.57</upper>
+            <effort>50</effort>
+            <velocity>2.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>3.0</damping>
+            <friction>0.5</friction>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- FOREARM LINK (Joint 3) -->
+      <link name='forearm_link'>
+        <pose relative_to='upper_arm_link'>0 0 0.3 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.12 0 0 0</pose>
+          <mass>1.5</mass>
+          <inertia>
+            <ixx>0.012</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.012</iyy>
+            <iyz>0</iyz>
+            <izz>0.0024</izz>
+          </inertia>
+        </inertial>
+        <collision name='forearm_link_collision'>
+          <pose>0 0 0.12 0 1.5708 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.04</radius>
+              <length>0.24</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='forearm_link_visual'>
+          <pose>0 0 0.12 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.04</radius>
+              <length>0.24</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.0 0.1 0.2 1</ambient>
+            <diffuse>0.0 0.1 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='elbow_joint' type='revolute'>
+        <parent>upper_arm_link</parent>
+        <child>forearm_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-2.35</lower>
+            <upper>2.35</upper>
+            <effort>30</effort>
+            <velocity>2.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>2.5</damping>
+            <friction>0.5</friction>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- WRIST LINK (Joint 4) -->
+      <link name='wrist_1_link'>
+        <pose relative_to='forearm_link'>0 0 0.24 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.05 0 0 0</pose>
+          <mass>0.8</mass>
+          <inertia>
+            <ixx>0.002</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.002</iyy>
+            <iyz>0</iyz>
+            <izz>0.001</izz>
+          </inertia>
+        </inertial>
+        <collision name='wrist_1_link_collision'>
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.10</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='wrist_1_link_visual'>
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.10</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='wrist_1_joint' type='revolute'>
+        <parent>forearm_link</parent>
+        <child>wrist_1_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.57</lower>
+            <upper>1.57</upper>
+            <effort>20</effort>
+            <velocity>2.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>2.0</damping>
+            <friction>0.3</friction>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- END EFFECTOR -->
+      <link name='end_effector'>
+        <pose relative_to='wrist_1_link'>0 0 0.1 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.03 0 0 0</pose>
+          <mass>0.3</mass>
+          <inertia>
+            <ixx>0.0006</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0006</iyy>
+            <iyz>0</iyz>
+            <izz>0.00024</izz>
+          </inertia>
+        </inertial>
+        <collision name='end_effector_collision'>
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.04</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='end_effector_visual'>
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.04</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.65 1</ambient>
+            <diffuse>0.65 0.65 0.65 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='end_effector_joint' type='fixed'>
+        <parent>wrist_1_link</parent>
+        <child>end_effector</child>
+      </joint>
+
+      <!-- ========== VACUUM GRIPPER BASE ========== -->
+      <link name='vacuum_gripper_base'>
+        <pose relative_to='end_effector'>-0.04 0 0.06 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.01 0 0 0</pose>
+          <mass>0.15</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.00005</izz>
+          </inertia>
+        </inertial>
+        <collision name='vacuum_gripper_base_collision'>
+          <pose>0 0 0.01 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.05</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='vacuum_gripper_base_visual'>
+          <pose>0 0 0.01 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.05</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='vacuum_gripper_joint' type='fixed'>
+        <parent>end_effector</parent>
+        <child>vacuum_gripper_base</child>
+      </joint>
+
+      <!-- VACUUM CUP 1 (Front-Left) -->
+      <link name='vacuum_cup_1'>
+        <pose relative_to='vacuum_gripper_base'>0.03 0.03 0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.04 0 0 0</pose>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>0.00003</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.00003</iyy>
+            <iyz>0</iyz>
+            <izz>0.00001</izz>
+          </inertia>
+        </inertial>
+        <collision name='vacuum_cup_1_collision'>
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='vacuum_cup_1_visual_cylinder'>
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.018</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.1 0.1 1</ambient>
+            <diffuse>0.8 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name='vacuum_cup_1_visual_sphere'>
+          <pose>0 0 0.055 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.02</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='vacuum_cup_1_joint' type='fixed'>
+        <parent>vacuum_gripper_base</parent>
+        <child>vacuum_cup_1</child>
+      </joint>
+
+      <!-- VACUUM CUP 2 (Front-Right) -->
+      <link name='vacuum_cup_2'>
+        <pose relative_to='vacuum_gripper_base'>0.03 -0.03 0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.04 0 0 0</pose>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>0.00003</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.00003</iyy>
+            <iyz>0</iyz>
+            <izz>0.00001</izz>
+          </inertia>
+        </inertial>
+        <collision name='vacuum_cup_2_collision'>
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='vacuum_cup_2_visual_cylinder'>
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.018</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.1 0.1 1</ambient>
+            <diffuse>0.8 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name='vacuum_cup_2_visual_sphere'>
+          <pose>0 0 0.055 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.02</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='vacuum_cup_2_joint' type='fixed'>
+        <parent>vacuum_gripper_base</parent>
+        <child>vacuum_cup_2</child>
+      </joint>
+
+      <!-- VACUUM CUP 3 (Back-Left) -->
+      <link name='vacuum_cup_3'>
+        <pose relative_to='vacuum_gripper_base'>-0.03 0.03 0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.04 0 0 0</pose>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>0.00003</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.00003</iyy>
+            <iyz>0</iyz>
+            <izz>0.00001</izz>
+          </inertia>
+        </inertial>
+        <collision name='vacuum_cup_3_collision'>
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='vacuum_cup_3_visual_cylinder'>
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.018</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.1 0.1 1</ambient>
+            <diffuse>0.8 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name='vacuum_cup_3_visual_sphere'>
+          <pose>0 0 0.055 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.02</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='vacuum_cup_3_joint' type='fixed'>
+        <parent>vacuum_gripper_base</parent>
+        <child>vacuum_cup_3</child>
+      </joint>
+
+      <!-- VACUUM CUP 4 (Back-Right) -->
+      <link name='vacuum_cup_4'>
+        <pose relative_to='vacuum_gripper_base'>-0.03 -0.03 0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.04 0 0 0</pose>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>0.00003</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.00003</iyy>
+            <iyz>0</iyz>
+            <izz>0.00001</izz>
+          </inertia>
+        </inertial>
+        <collision name='vacuum_cup_4_collision'>
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='vacuum_cup_4_visual_cylinder'>
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.018</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.1 0.1 1</ambient>
+            <diffuse>0.8 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name='vacuum_cup_4_visual_sphere'>
+          <pose>0 0 0.055 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.02</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='vacuum_cup_4_joint' type='fixed'>
+        <parent>vacuum_gripper_base</parent>
+        <child>vacuum_cup_4</child>
+      </joint>
+
+      <!-- ========== HOLDER WITH GRIPPER FINGERS ========== -->
+      <link name='holder_base'>
+        <pose relative_to='end_effector'>0.04 0 0.04 0 0 0</pose>
+        <inertial>
+          <pose>0.01 0 0 0 0 0</pose>
+          <mass>0.08</mass>
+          <inertia>
+            <ixx>0.00008</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.00006</iyy>
+            <iyz>0</iyz>
+            <izz>0.00008</izz>
+          </inertia>
+        </inertial>
+        <collision name='holder_base_collision'>
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.08 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='holder_base_visual'>
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.08 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.3 0.3 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='holder_base_joint' type='fixed'>
+        <parent>end_effector</parent>
+        <child>holder_base</child>
+      </joint>
+
+      <!-- LEFT GRIPPER FINGER -->
+      <link name='left_gripper_finger'>
+        <pose relative_to='holder_base'>0.02 0.025 0 0 0 0</pose>
+        <inertial>
+          <pose>0.04 0 0 0 0 0</pose>
+          <mass>0.04</mass>
+          <inertia>
+            <ixx>0.00003</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.00003</iyy>
+            <iyz>0</iyz>
+            <izz>0.00001</izz>
+          </inertia>
+        </inertial>
+        <collision name='left_gripper_finger_collision'>
+          <pose>0.04 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.025 0.015</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='left_gripper_finger_visual_main'>
+          <pose>0.04 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.025 0.015</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.5 0.1 1</ambient>
+            <diffuse>0.9 0.5 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name='left_gripper_finger_visual_tip'>
+          <pose>0.085 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.01 0.03 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='left_gripper_joint' type='revolute'>
+        <parent>holder_base</parent>
+        <child>left_gripper_finger</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-0.5</lower>
+            <upper>0</upper>
+            <effort>10</effort>
+            <velocity>0.5</velocity>
+          </limit>
+          <dynamics>
+            <damping>2.0</damping>
+            <friction>0.5</friction>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- RIGHT GRIPPER FINGER -->
+      <link name='right_gripper_finger'>
+        <pose relative_to='holder_base'>0.02 -0.025 0 0 0 0</pose>
+        <inertial>
+          <pose>0.04 0 0 0 0 0</pose>
+          <mass>0.04</mass>
+          <inertia>
+            <ixx>0.00003</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.00003</iyy>
+            <iyz>0</iyz>
+            <izz>0.00001</izz>
+          </inertia>
+        </inertial>
+        <collision name='right_gripper_finger_collision'>
+          <pose>0.04 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.025 0.015</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='right_gripper_finger_visual_main'>
+          <pose>0.04 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.025 0.015</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.5 0.1 1</ambient>
+            <diffuse>0.9 0.5 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name='right_gripper_finger_visual_tip'>
+          <pose>0.085 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.01 0.03 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name='right_gripper_joint' type='revolute'>
+        <parent>holder_base</parent>
+        <child>right_gripper_finger</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>0</lower>
+            <upper>0.5</upper>
+            <effort>10</effort>
+            <velocity>0.5</velocity>
+          </limit>
+          <dynamics>
+            <damping>2.0</damping>
+            <friction>0.5</friction>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- ========== JOINT POSITION CONTROLLERS ========== -->
+      
+      <!-- Shoulder Pan Controller -->
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>shoulder_pan_joint</joint_name>
+        <topic>/model/tracked_manipulator_r2/shoulder_pan_cmd</topic>
+        <p_gain>150</p_gain>
+        <i_gain>15</i_gain>
+        <d_gain>12</d_gain>
+        <i_max>2</i_max>
+        <i_min>-2</i_min>
+        <cmd_max>50</cmd_max>
+        <cmd_min>-50</cmd_min>
+      </plugin>
+
+      <!-- Shoulder Lift Controller -->
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>shoulder_lift_joint</joint_name>
+        <topic>/model/tracked_manipulator_r2/shoulder_lift_cmd</topic>
+        <p_gain>150</p_gain>
+        <i_gain>15</i_gain>
+        <d_gain>12</d_gain>
+        <i_max>2</i_max>
+        <i_min>-2</i_min>
+        <cmd_max>50</cmd_max>
+        <cmd_min>-50</cmd_min>
+      </plugin>
+
+      <!-- Elbow Controller -->
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>elbow_joint</joint_name>
+        <topic>/model/tracked_manipulator_r2/elbow_cmd</topic>
+        <p_gain>100</p_gain>
+        <i_gain>10</i_gain>
+        <d_gain>8</d_gain>
+        <i_max>2</i_max>
+        <i_min>-2</i_min>
+        <cmd_max>30</cmd_max>
+        <cmd_min>-30</cmd_min>
+      </plugin>
+
+      <!-- Wrist Controller -->
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>wrist_1_joint</joint_name>
+        <topic>/model/tracked_manipulator_r2/wrist_cmd</topic>
+        <p_gain>60</p_gain>
+        <i_gain>6</i_gain>
+        <d_gain>5</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>20</cmd_max>
+        <cmd_min>-20</cmd_min>
+      </plugin>
+
+      <!-- Left Gripper Controller -->
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>left_gripper_joint</joint_name>
+        <topic>/model/tracked_manipulator_r2/left_gripper_cmd</topic>
+        <p_gain>50</p_gain>
+        <i_gain>5</i_gain>
+        <d_gain>3</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>10</cmd_max>
+        <cmd_min>-10</cmd_min>
+      </plugin>
+
+      <!-- Right Gripper Controller -->
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>right_gripper_joint</joint_name>
+        <topic>/model/tracked_manipulator_r2/right_gripper_cmd</topic>
+        <p_gain>50</p_gain>
+        <i_gain>5</i_gain>
+        <d_gain>3</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>10</cmd_max>
+        <cmd_min>-10</cmd_min>
+      </plugin>
+
+    </model>    <light name='sun' type='directional'>
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.5 0.10000000000000001 -0.90000000000000002</direction>
+      <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+      <specular>0.800000012 0.800000012 0.800000012 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.01</linear>
+        <constant>0.90000000000000002</constant>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    
+        <!-- 2 Spear Heads -->
+    <include>
+      <uri>file:///home/hareesh/robocon/src/r2/world/spear_model</uri>
+      <name>spear_1</name>
+      <pose>0.175 0 0.575 0 3.14159 0</pose>
+    </include>
+
+    <include>
+      <uri>file:///home/hareesh/robocon/src/r2/world/spear_model</uri>
+      <name>spear_2</name>
+      <pose>1.05 0 0.575 0 3.14159 0</pose>
+    </include>
+
+    <!-- 2 Fist Heads -->
+    <include>
+      <uri>file:///home/hareesh/robocon/src/r2/world/fist_model</uri>
+      <name>fist_1</name>
+      <pose>0.350 0.0 0.6 1.5708 3.14159 0</pose>
+    </include>
+
+    <include>
+      <uri>file:///home/hareesh/robocon/src/r2/world/fist_model</uri>
+      <name>fist_2</name>
+      <pose>0.875 0.0 0.6 1.5708 3.14159 0</pose>
+    </include>
+
+    <!-- 2 Hand Heads -->
+    <include>
+      <uri>file:///home/hareesh/robocon/src/r2/world/hand_model</uri>
+      <name>hand_1</name>
+      <pose>0.525 0.0 0.6 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>file:///home/hareesh/robocon/src/r2/world/hand_model</uri>
+      <name>hand_2</name>
+      <pose>0.7 0.0 0.6 0 0 0</pose>
+    </include>
+     
+<include>
+  <uri>file:///home/hareesh/robocon/src/r2/world/staff_model</uri>
+  <name>staff_A1</name>
+  <pose>0.2 2.6 0 0 0 0</pose>
+</include>
+
+<include>
+  <uri>file:///home/hareesh/robocon/src/r2/world/staff_model</uri>
+  <name>staff_A2</name>
+  <pose>0.2 2.8 0 0 0 0</pose>
+</include>
+
+<include>
+  <uri>file:///home/hareesh/robocon/src/r2/world/staff_model</uri>
+  <name>staff_A3</name>
+  <pose>0.2 3.0 0 0 0 0</pose>
+</include>
+
+<include>
+  <uri>file:///home/hareesh/robocon/src/r2/world/staff_model</uri>
+  <name>staff_A4</name>
+  <pose>0.2 3.2 0 0 0 0</pose>
+</include>
+
+<include>
+  <uri>file:///home/hareesh/robocon/src/r2/world/staff_model</uri>
+  <name>staff_B1</name>
+  <pose>0.2 -2.6 0 0 0 0</pose>
+</include>
+
+<include>
+  <uri>file:///home/hareesh/robocon/src/r2/world/staff_model</uri>
+  <name>staff_B2</name>
+  <pose>0.2 -2.8 0 0 0 0</pose>
+</include>
+
+<include>
+  <uri>file:///home/hareesh/robocon/src/r2/world/staff_model</uri>
+  <name>staff_B3</name>
+  <pose>0.2 -3.0 0 0 0 0</pose>
+</include>
+
+<include>
+  <uri>file:///home/hareesh/robocon/src/r2/world/staff_model</uri>
+  <name>staff_B4</name>
+  <pose>0.18 -3.20 0 0 0 0</pose>
+</include>
+
+    <model name='scroll_kfs1'>
+      <static>false</static>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_1.glb</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <inertial>
+	  <mass>0.75</mass> <inertia>
+	    <ixx>0.01</ixx>
+	    <iyy>0.01</iyy>
+	    <izz>0.01</izz>
+	  </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_1.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>5.173 1.8 0.835 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kfs2'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>+
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_2.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_2.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>5.173 3 0.62 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kfs3'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_3.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_3.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>5.173 4.2 0.44 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kfs4'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_4.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_4.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>6.373 1.8 0.62 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kfs5'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_5.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_5.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>6.373 3 0.95 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kfs6'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_6.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_6.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>6.373 4.2 0.62 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kfs7'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_7.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_7.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>7.573 1.8 0.44 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kfs8'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_8.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_8.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>7.573 3 0.62 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kfs9'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_9.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/B_9.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>7.573 4.2 0.44 1.5708 0 0</pose> 
+      </model>
+      
+    <model name='scroll_kf1'>
+      <static>false</static>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_1.glb</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <inertial>
+	  <mass>0.75</mass> <inertia>
+	    <ixx>0.01</ixx>
+	    <iyy>0.01</iyy>
+	    <izz>0.01</izz>
+	  </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_1.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>5.173 -1.8 0.835 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kf2'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>+
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_2.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_2.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>5.173 -3 0.62 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kf3'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_3.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_3.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>5.173 -4.2 0.44 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kf4'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_4.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_4.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>6.373 -1.8 0.62 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kf5'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_5.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_5.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>6.373 -3 0.95 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kf6'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_6.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_6.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>6.373 -4.2 0.62 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kf7'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_7.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_7.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>7.573 -1.8 0.44 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kf8'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_8.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_8.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>7.573 -3 0.62 1.5708 0 0</pose> 
+      </model>
+      <model name='scroll_kf9'>
+        <static>false</static>
+        <link name='link'>
+          <visual name='visual'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_9.glb</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <inertial>
+      <mass>0.75</mass> <inertia>
+        <ixx>0.01</ixx>
+        <iyy>0.01</iyy>
+        <izz>0.01</izz>
+      </inertia>
+    </inertial>
+          <collision name='collision'>
+            <geometry>
+              <mesh>
+                <uri>file:///home/hareesh/robocon/src/r2/world/scroll_model/meshes/r_9.glb</uri>
+              </mesh>
+            </geometry>
+          </collision>
+        </link>
+        <pose>7.573 -4.2 0.44 1.5708 0 0</pose> 
+      </model>
+
+  </world>
+</sdf>

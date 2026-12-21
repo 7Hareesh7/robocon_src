@@ -1,0 +1,194 @@
+# ========== CLOCK ==========
+- ros_topic_name: "/clock"
+  gz_topic_name: "/world/default/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+# ========== R1 ROBOT (Mobile Manipulator) ==========
+
+# Joint States
+- ros_topic_name: "/r1/joint_states"
+  gz_topic_name: "/world/default/model/mobile_manipulator_r1/joint_state"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "gz.msgs.Model"
+  direction: GZ_TO_ROS
+
+# TF
+- ros_topic_name: "/r1/tf"
+  gz_topic_name: "/model/mobile_manipulator_r1/tf"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
+# Odometry
+- ros_topic_name: "/r1/odom"
+  gz_topic_name: "/model/mobile_manipulator_r1/odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+# Camera
+- ros_topic_name: "/r1/rgbd_camera/image"
+  gz_topic_name: "/rgbd_camera/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/r1/rgbd_camera/camera_info"
+  gz_topic_name: "/rgbd_camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+# Mecanum Drive
+- ros_topic_name: "/r1/cmd_vel"
+  gz_topic_name: "/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
+
+# Scissor Lift
+- ros_topic_name: "/model/mobile_manipulator_r1/lift_cmd"
+  gz_topic_name: "/model/mobile_manipulator_r1/lift_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+# R1 Arm Joints
+- ros_topic_name: "/model/mobile_manipulator_r1/shoulder_pan_cmd"
+  gz_topic_name: "/model/mobile_manipulator_r1/shoulder_pan_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/mobile_manipulator_r1/shoulder_lift_cmd"
+  gz_topic_name: "/model/mobile_manipulator_r1/shoulder_lift_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/mobile_manipulator_r1/elbow_cmd"
+  gz_topic_name: "/model/mobile_manipulator_r1/elbow_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/mobile_manipulator_r1/wrist_1_cmd"
+  gz_topic_name: "/model/mobile_manipulator_r1/wrist_1_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+# R1 Gripper
+- ros_topic_name: "/model/mobile_manipulator_r1/left_gripper_cmd"
+  gz_topic_name: "/model/mobile_manipulator_r1/left_gripper_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/mobile_manipulator_r1/right_gripper_cmd"
+  gz_topic_name: "/model/mobile_manipulator_r1/right_gripper_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+# R1 Vacuum Gripper
+- ros_topic_name: "/model/mobile_manipulator_r1/vacuum_gripper/control"
+  gz_topic_name: "/model/mobile_manipulator_r1/vacuum_gripper/control"
+  ros_type_name: "std_msgs/msg/Bool"
+  gz_type_name: "gz.msgs.Boolean"
+  direction: ROS_TO_GZ
+
+# ========== R2 ROBOT (Tracked Manipulator) ==========
+
+# Joint States
+- ros_topic_name: "/r2/joint_states"
+  gz_topic_name: "/world/default/model/tracked_manipulator_r2/joint_state"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "gz.msgs.Model"
+  direction: GZ_TO_ROS
+
+# Base Control
+- ros_topic_name: "/r2/cmd_vel"
+  gz_topic_name: "/model/simple_tracked/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/odom"
+  gz_topic_name: "/model/simple_tracked/odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+# R2 Arm Joints
+- ros_topic_name: "/model/tracked_manipulator_r2/shoulder_pan_cmd"
+  gz_topic_name: "/model/tracked_manipulator_r2/shoulder_pan_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/tracked_manipulator_r2/shoulder_lift_cmd"
+  gz_topic_name: "/model/tracked_manipulator_r2/shoulder_lift_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/tracked_manipulator_r2/elbow_cmd"
+  gz_topic_name: "/model/tracked_manipulator_r2/elbow_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/tracked_manipulator_r2/wrist_cmd"
+  gz_topic_name: "/model/tracked_manipulator_r2/wrist_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+# R2 Flippers
+- ros_topic_name: "/model/tracked_manipulator_r2/rear_left_flipper_cmd"
+  gz_topic_name: "/model/tracked_manipulator_r2/rear_left_flipper_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/model/tracked_manipulator_r2/rear_right_flipper_cmd"
+  gz_topic_name: "/model/tracked_manipulator_r2/rear_right_flipper_cmd"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+# R2 Vacuum Gripper
+- ros_topic_name: "/r2/vacuum_gripper/enable"
+  gz_topic_name: "/model/tracked_manipulator_r2/vacuum/enable"
+  ros_type_name: "std_msgs/msg/Bool"
+  gz_type_name: "gz.msgs.Boolean"
+  direction: ROS_TO_GZ
+  
+  # R2 TF (from simple_tracked base)
+- ros_topic_name: "/r2/tf"
+  gz_topic_name: "/model/simple_tracked/tf"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
+# Camera for visual_slam.py
+- ros_topic_name: "/camera/image_raw"
+  gz_topic_name: "/rgbd_camera/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera/depth_image"
+  gz_topic_name: "/rgbd_camera/depth_image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera/camera_info"
+  gz_topic_name: "/rgbd_camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS

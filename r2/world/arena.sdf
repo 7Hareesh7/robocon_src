@@ -1,0 +1,351 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="my_model">
+    <static>true</static>
+    <link name="link">
+      <visual name="low_size_block.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="low_size_block.003">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="low_size_block.005">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="low_size_block.006">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.002">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.003">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.004">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="zone 2">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="spearhead rack">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="staff rack">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="zone 1 mat">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="zone 3">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="ramp">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="zone3">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="retry zone">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="r1">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="r2">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="used weapon area">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.005">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.006">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="high_size_block.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="high_size_block.003">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.007">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="assembly tic tc toe rack">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="low_size_block.002">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="low_size_block.004">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="low_size_block.007">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="low_size_block.008">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.008">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.009">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.010">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.011">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="zone 2.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="staff rack.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="zone 1 mat.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="zone 3.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="ramp.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="zone3.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="retry zone.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="r1.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="r2.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="used weapon area.001">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.012">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.013">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="high_size_block.002">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="high_size_block.004">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="middle_size_block.014">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>model://my_model/meshes/model.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>
