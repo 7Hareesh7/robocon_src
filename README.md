@@ -4,7 +4,7 @@ My work on the two Robocon robots, built with **ROS 2 Humble**.
 
 | Robot | My role | Folder |
 |-------|---------|--------|
-| R1 | Weapon assembly control with keyboard commands from the laptop | [`r1/`](r1) |
+| R1 | Weapon assembly control: keyboard base control and a GUI panel for the lift and arm | [`r1/`](r1) |
 | R2 | Master launch, visual SLAM and waypoint navigation | [`r2/`](r2) |
 
 ## R2: tracked manipulator (simulated in Gazebo)
@@ -63,7 +63,11 @@ If ROS says the package `r2` is not found, source `install/setup.bash` of this w
 
 ## R1: Weapon assembly control
 
-Keyboard-command control of the R1 weapon assembly from the laptop. Code and demo video coming soon.
+R1 is a mobile manipulator simulated in Gazebo (a base that can strafe, a scissor lift and a UR3 arm). I built the keyboard control for the base and a GUI panel for the lift and arm.
+
+Demo video: https://youtu.be/Gi78v4X0cZA
+
+See [`r1/`](r1) for the code and run instructions.
 
 ## Author
 
