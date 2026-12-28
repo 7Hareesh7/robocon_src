@@ -69,15 +69,12 @@ Demo video: https://youtu.be/Gi78v4X0cZA
 
 See [`r1/`](r1) for the code and run instructions.
 
-## Author
-
-P Hareesh Kumar, B.E. Mechatronics, HICET, Coimbatore.
-Portfolio: https://7hareesh7.github.io
-## Autonomous Navigation — RTAB-Map + Nav2 (R2)
-
-Demo Video: [ABU Robocon 2026 R2 — RTAB-Map + Nav2 Simulation](https://youtu.be/Xq_fGfkuUIY)
-
 ### Where Nav2 + RTAB-Map Shines
+
+Demo Video: https://youtu.be/Xq_fGfkuUIY
+
+[![ABU Robocon 2026 R2 — RTAB-Map + Nav2 Simulation](https://img.youtube.com/vi/Xq_fGfkuUIY/hqdefault.jpg)](https://youtu.be/Xq_fGfkuUIY)
+
 - **Stage 1 (Martial Club) & Arena Transitions:** On flat ground—driving to the Spearhead rack, lining up with R1 for weapon assembly without physically touching R1, and moving to the Meihua Forest entrance or the Arena Tic-Tac-Toe rack—Nav2's global planner and `controller_server` handle pathing, obstacle avoidance, and pose alignment cleanly.
 - **Simulation & Testing:** Having a working Gazebo + RTAB-Map + Nav2 pipeline lets us test mission logic, camera-based KFS detection (distinguishing R2 Oracle Bone KFS from R1/Fake KFS), and waypoint sequencing before putting the physical robot on the field.
 
@@ -91,3 +88,7 @@ ros2 launch ~/robocon/src/r2/launch/r2_nav_bringup.launch.py
 - **Frames:** `map` → `tracked_manipulator_r2/odom` → `base_link`
 - **Localization & Mapping:** RTAB-Map (relayed from `/rtabmap/map` to `/map`)
 - **Planning & Control:** Nav2 (`navigation_launch.py` with `nav2_r2_params.yaml`)
+## Author
+
+P Hareesh Kumar, B.E. Mechatronics, HICET, Coimbatore.
+Portfolio: https://7hareesh7.github.io
